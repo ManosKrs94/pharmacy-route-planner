@@ -1,0 +1,20 @@
+{
+  "name": "Pharmacy Route Planner",
+  "short_name": "Pharmacy Routes",
+  "description": "Plan daily pharmacy visit routes across Cyprus, with an interactive map and visit log.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f2",
+  "theme_color": "#0c7a4d",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "navigation"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
