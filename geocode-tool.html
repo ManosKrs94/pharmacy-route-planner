@@ -90,17 +90,22 @@ function q3(p){return [p.m, 'Cyprus'].filter(Boolean).join(', ')}
 
 var LASTERR='';
 async function geocode(query,email){
-  var url='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=cy&q='+encodeURIComponent(query);
-  if(email)url+='&email='+encodeURIComponent(email);
+  // Photon (Komoot) — OSM-based, browser-friendly (CORS enabled), no key. Biased to a Cyprus bounding box.
+  var url='https://photon.komoot.io/api/?limit=1&lang=en&bbox=32.1,34.5,34.75,35.75&q='+encodeURIComponent(query);
   var tries=0;
   while(tries<3){
     tries++;
     try{
       var res=await fetch(url,{headers:{'Accept':'application/json'}});
-      if(res.status===429||res.status===403){LASTERR='blocked (HTTP '+res.status+')';await sleep(5000);continue;}
+      if(res.status===429){LASTERR='rate limited (HTTP 429)';await sleep(5000);continue;}
       if(!res.ok){LASTERR='HTTP '+res.status;return null;}
       var j=await res.json();
-      if(j&&j.length)return {lat:+(+j[0].lat).toFixed(6),lng:+(+j[0].lon).toFixed(6)};
+      if(j&&j.features&&j.features.length){
+        var f=j.features[0], c=f.geometry&&f.geometry.coordinates, pr=f.properties||{};
+        var cc=pr.countrycode||pr.country||'';
+        if(c&&c.length>=2&&(!cc||/^CY$|Cyprus|Κύπρ/i.test(cc)))
+          return {lat:+(+c[1]).toFixed(6),lng:+(+c[0]).toFixed(6)};
+      }
       LASTERR='no match';return null;
     }catch(e){LASTERR='network/CORS blocked';await sleep(2500);}
   }
