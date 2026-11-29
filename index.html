@@ -1536,7 +1536,8 @@ function computeBounds(){
 function initMap(){
   computeBounds();
   var m=L.map(lmapNode,{preferCanvas:true,zoomControl:true,attributionControl:true,minZoom:8,maxZoom:18,zoomSnap:0.5});
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:19,crossOrigin:true,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:18,attribution:'Tiles &copy; Esri'}).addTo(m);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:18}).addTo(m);
   if(S.mapView&&isFinite(S.mapView.lat))m.setView([S.mapView.lat,S.mapView.lng],S.mapView.z);
   else m.fitBounds(CY_BOUNDS,{padding:[12,12]});
   m.on('moveend',function(){var c=m.getCenter();S.mapView={lat:c.lat,lng:c.lng,z:m.getZoom()};});

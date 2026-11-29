@@ -1,5 +1,5 @@
 /* Pharmacy Route Planner service worker — offline app shell */
-var CACHE='pharmacy-routes-v22';
+var CACHE='pharmacy-routes-v23';
 var ASSETS=['./','./index.html','./manifest.webmanifest',
   './icons/icon-192.png','./icons/icon-512.png',
   './icons/icon-maskable-192.png','./icons/icon-maskable-512.png','./icons/icon-180.png'];
