@@ -1536,7 +1536,7 @@ function computeBounds(){
 function initMap(){
   computeBounds();
   var m=L.map(lmapNode,{preferCanvas:true,zoomControl:true,attributionControl:true,minZoom:8,maxZoom:18,zoomSnap:0.5});
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:20,crossOrigin:true,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(m);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:19,crossOrigin:true,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
   if(S.mapView&&isFinite(S.mapView.lat))m.setView([S.mapView.lat,S.mapView.lng],S.mapView.z);
   else m.fitBounds(CY_BOUNDS,{padding:[12,12]});
   m.on('moveend',function(){var c=m.getCenter();S.mapView={lat:c.lat,lng:c.lng,z:m.getZoom()};});
